@@ -1611,7 +1611,7 @@
 
     document.getElementById('btnShowSignIn').addEventListener('click', () => {
   setAuthMode('signin');
-});lSignUp);
+});
         document.getElementById('btnGateSignOut').addEventListener('click', () => auth.signOut());
         document.getElementById('btnManageFamily').addEventListener('click', () => document.getElementById('familyAccessModal').classList.add('open'));
         document.getElementById('btnCloseFamilyAccess').addEventListener('click', () => document.getElementById('familyAccessModal').classList.remove('open'));
