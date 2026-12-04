@@ -1568,37 +1568,48 @@
   const isCreatingAccount = mode === 'create';
 
   const nameField = document.getElementById('createAccountNameField');
+  const nameInput = document.getElementById('familyDisplayNameInput');
   const signInActions = document.getElementById('signInActions');
   const createAccountActions = document.getElementById('createAccountActions');
   const description = document.getElementById('authModeDescription');
   const passwordInput = document.getElementById('familyPasswordInput');
   const banner = document.getElementById('gateErrorBanner');
 
+  if (!nameField || !nameInput || !signInActions || !createAccountActions ||
+      !description || !passwordInput || !banner) {
+    console.error('Authentication form elements were not found.');
+    return;
+  }
+
+  // Keep this field out of sign-in mode even if a cached stylesheet conflicts.
   nameField.hidden = !isCreatingAccount;
+  nameField.style.setProperty('display', isCreatingAccount ? 'block' : 'none', 'important');
+  nameField.setAttribute('aria-hidden', String(!isCreatingAccount));
+  nameInput.disabled = !isCreatingAccount;
+  nameInput.required = isCreatingAccount;
+
   signInActions.hidden = isCreatingAccount;
+  signInActions.style.setProperty('display', isCreatingAccount ? 'none' : 'block', 'important');
   createAccountActions.hidden = !isCreatingAccount;
+  createAccountActions.style.setProperty('display', isCreatingAccount ? 'block' : 'none', 'important');
 
   description.textContent = isCreatingAccount
     ? 'Create an account to request access to the family cookbook. New accounts require approval from the cookbook administrator.'
     : 'Sign in with your email and password.';
 
-  passwordInput.autocomplete = isCreatingAccount
-    ? 'new-password'
-    : 'current-password';
-
-  passwordInput.placeholder = isCreatingAccount
-    ? 'Choose a password...'
-    : 'Password...';
+  passwordInput.autocomplete = isCreatingAccount ? 'new-password' : 'current-password';
+  passwordInput.placeholder = isCreatingAccount ? 'Choose a password...' : 'Password...';
 
   banner.className = 'status-banner';
   banner.textContent = '';
 
   if (isCreatingAccount) {
-    document.getElementById('familyDisplayNameInput').focus();
+    nameInput.focus();
   } else {
     document.getElementById('familyEmailInput').focus();
   }
-}   
+}
+
         function bindEvents() {
         // Sign In Events
     document.getElementById('btnSubmitEmailAuth').addEventListener('click', handleEmailAuth);
