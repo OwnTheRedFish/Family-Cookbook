@@ -37,221 +37,54 @@
     #accessGateModal {
       position: fixed;
       inset: 0;
+      background-color: var(--bg-paper);
       z-index: 99999;
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow-y: auto;
-      padding: 2rem 1.25rem;
-      background:
-        radial-gradient(circle at top left, rgba(212, 163, 89, 0.13), transparent 34rem),
-        linear-gradient(145deg, #f7f3ea 0%, var(--bg-paper) 52%, #eef1ea 100%);
+      padding: 1.5rem;
     }
     #accessGateModal.unlocked {
       display: none;
     }
     .gate-card {
-      width: min(100%, 460px);
-      padding: 2.6rem;
-      text-align: left;
-      background: rgba(255, 255, 255, 0.98);
-      border: 1px solid rgba(95, 114, 86, 0.2);
-      border-radius: 16px;
-      box-shadow: 0 24px 70px rgba(45, 47, 39, 0.14);
-    }
-    .gate-brand {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 1rem;
-    }
-    .gate-brand-mark {
-      display: grid;
-      place-items: center;
-      width: 52px;
-      height: 52px;
-      color: #fff;
-      background: var(--brand-primary);
-      border: 3px solid #fff;
-      border-radius: 50%;
-      box-shadow: 0 0 0 1px var(--brand-primary), 0 8px 20px rgba(95, 114, 86, 0.24);
-      font-family: var(--font-serif);
-      font-size: 1.05rem;
-      letter-spacing: .08em;
-    }
-    .gate-eyebrow {
-      margin: 0 0 .25rem;
-      color: var(--brand-primary);
-      font-size: .74rem;
-      font-weight: 800;
-      letter-spacing: .14em;
+      background-color: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      max-width: 440px;
+      width: 100%;
+      padding: 2.5rem;
       text-align: center;
-      text-transform: uppercase;
     }
     .gate-card h2 {
-      margin: 0 0 .4rem;
-      color: var(--text-main);
       font-family: var(--font-serif);
-      font-size: clamp(1.8rem, 6vw, 2.2rem);
       font-weight: normal;
-      line-height: 1.2;
-      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
     }
-    .gate-card .gate-description {
-      max-width: 36rem;
-      margin: 0 auto 1.6rem;
+    .gate-card p {
       color: var(--text-muted);
-      font-size: .93rem;
-      line-height: 1.55;
-      text-align: center;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
     }
-    .auth-form {
-      display: grid;
-      gap: 1rem;
-    }
-    .auth-form-group {
-      margin: 0;
-      text-align: left;
-    }
-    .auth-form-group label {
-      display: block;
-      margin-bottom: .38rem;
-      color: var(--text-main);
-      font-size: .82rem;
-      font-weight: 700;
-    }
-    .auth-form .text-input {
-      min-height: 48px;
-      border-color: #cbc8bd;
-      border-radius: 7px;
-      background: #fff;
-      font-size: .95rem;
-    }
-    .auth-form .text-input:focus {
-      border-color: var(--brand-primary);
-      box-shadow: 0 0 0 3px rgba(95, 114, 86, .14);
-      outline: none;
-    }
-    .field-help {
-      display: block;
-      margin-top: .38rem;
-      color: var(--text-muted);
-      font-size: .78rem;
-      line-height: 1.45;
-    }
-    .required-mark {
-      color: var(--brand-secondary);
-    }
-    .password-input-wrap,
-    .password-field {
-      position: relative;
-    }
-    .password-input-wrap .text-input,
-    .password-field .text-input {
-      padding-right: 4.8rem;
-    }
+    .password-field { position: relative; }
+    .password-field .text-input { padding-right: 4.8rem; }
     .password-toggle {
       position: absolute;
-      right: .6rem;
+      right: .45rem;
       top: 50%;
       transform: translateY(-50%);
-      padding: .45rem;
-      color: var(--brand-primary);
-      background: transparent;
       border: 0;
-      border-radius: 4px;
+      background: transparent;
+      color: var(--brand-primary);
       cursor: pointer;
       font-size: .78rem;
       font-weight: 700;
+      padding: .4rem;
     }
-    .password-toggle:hover,
-    .password-toggle:focus-visible {
-      background: rgba(95, 114, 86, .1);
-      outline: none;
-    }
-    .auth-actions {
-      display: grid;
-      gap: .85rem;
-      padding-top: .2rem;
-    }
-    .auth-primary-action,
-    .auth-secondary-action {
-      width: 100%;
-      min-height: 46px;
-      justify-content: center;
-    }
-    .auth-link-row {
-      margin-top: -.15rem;
-      text-align: right;
-    }
-    .auth-link-btn {
-      padding: .25rem 0;
-      color: var(--brand-primary);
-      background: transparent;
-      border: 0;
-      cursor: pointer;
-      font: inherit;
-      font-size: .84rem;
-      font-weight: 650;
-      text-decoration: none;
-    }
-    .auth-link-btn:hover,
-    .auth-link-btn:focus-visible {
-      text-decoration: underline;
-    }
-    .auth-divider {
-      display: flex;
-      align-items: center;
-      gap: .75rem;
-      margin: .15rem 0 0;
-      color: var(--text-muted);
-      font-size: .76rem;
-      white-space: nowrap;
-    }
-    .auth-divider::before,
-    .auth-divider::after {
-      content: '';
-      height: 1px;
-      flex: 1;
-      background: var(--border-color);
-    }
-    .auth-secondary-panel {
-      padding: 1rem;
-      background: #f7f6f1;
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-    }
-    .auth-secondary-panel p {
-      margin: 0 0 .75rem;
-      color: var(--text-muted);
-      font-size: .82rem;
-      line-height: 1.45;
-      text-align: center;
-    }
-    #createAccountNameField[hidden],
-    #signInActions[hidden],
-    #createAccountActions[hidden] {
-      display: none !important;
-    }
-    .gate-sign-out {
-      display: none;
-      width: 100%;
-      margin-top: .9rem;
-      justify-content: center;
-    }
-    @media (max-width: 540px) {
-      #accessGateModal {
-        align-items: flex-start;
-        padding: 1rem;
-      }
-      .gate-card {
-        padding: 1.6rem 1.25rem;
-        border-radius: 12px;
-      }
-      .auth-divider {
-        white-space: normal;
-        text-align: center;
-      }
-    }
+    .auth-link-row { margin-top: .8rem; text-align: center; }
+    .auth-link-btn { border: 0; background: transparent; color: var(--brand-primary); cursor: pointer; font: inherit; font-size: .86rem; text-decoration: underline; }
     .account-section { padding: 1.15rem 0; border-bottom: 1px solid var(--border-color); }
     .account-section:first-child { padding-top: 0; }
     .account-section:last-child { border-bottom: 0; padding-bottom: 0; }
