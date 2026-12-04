@@ -1564,41 +1564,43 @@
       // =========================================================================
       // BIND UI EVENTS
       // =========================================================================
- function setAuthMode(mode) {
-  const isCreatingAccount = mode === 'create';
+      function setAuthMode(mode) {
+        const isCreatingAccount = mode === 'create';
 
-  const nameField = document.getElementById('createAccountNameField');
-  const signInActions = document.getElementById('signInActions');
-  const createAccountActions = document.getElementById('createAccountActions');
-  const description = document.getElementById('authModeDescription');
-  const passwordInput = document.getElementById('familyPasswordInput');
-  const banner = document.getElementById('gateErrorBanner');
+        const nameField = document.getElementById('createAccountNameField');
+        const displayNameInput = document.getElementById('familyDisplayNameInput');
+        const signInActions = document.getElementById('signInActions');
+        const createAccountActions = document.getElementById('createAccountActions');
+        const title = document.getElementById('authModeTitle');
+        const description = document.getElementById('authModeDescription');
+        const passwordInput = document.getElementById('familyPasswordInput');
+        const banner = document.getElementById('gateErrorBanner');
 
-  nameField.hidden = !isCreatingAccount;
-  signInActions.hidden = isCreatingAccount;
-  createAccountActions.hidden = !isCreatingAccount;
+        nameField.hidden = !isCreatingAccount;
+        displayNameInput.required = isCreatingAccount;
+        signInActions.hidden = isCreatingAccount;
+        signInActions.setAttribute('aria-hidden', String(isCreatingAccount));
+        createAccountActions.hidden = !isCreatingAccount;
+        createAccountActions.setAttribute('aria-hidden', String(!isCreatingAccount));
 
-  description.textContent = isCreatingAccount
-    ? 'Create an account to request access to the family cookbook. New accounts require approval from the cookbook administrator.'
-    : 'Sign in with your email and password.';
+        title.textContent = isCreatingAccount ? 'Create your account' : 'Welcome back';
+        description.textContent = isCreatingAccount
+          ? 'Request access to the family cookbook. New accounts require administrator approval.'
+          : 'Sign in with your email and password.';
 
-  passwordInput.autocomplete = isCreatingAccount
-    ? 'new-password'
-    : 'current-password';
+        passwordInput.autocomplete = isCreatingAccount ? 'new-password' : 'current-password';
+        passwordInput.placeholder = isCreatingAccount ? 'Choose a password' : 'Enter your password';
 
-  passwordInput.placeholder = isCreatingAccount
-    ? 'Choose a password...'
-    : 'Password...';
+        banner.className = 'status-banner';
+        banner.textContent = '';
 
-  banner.className = 'status-banner';
-  banner.textContent = '';
+        if (isCreatingAccount) {
+          displayNameInput.focus();
+        } else {
+          document.getElementById('familyEmailInput').focus();
+        }
+      }
 
-  if (isCreatingAccount) {
-    document.getElementById('familyDisplayNameInput').focus();
-  } else {
-    document.getElementById('familyEmailInput').focus();
-  }
-}   
         function bindEvents() {
         // Sign In Events
     document.getElementById('btnSubmitEmailAuth').addEventListener('click', handleEmailAuth);
