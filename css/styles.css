@@ -1002,3 +1002,7 @@
 [hidden] {
   display: none !important;
 }
+/* Keep mode-specific authentication controls hidden until JavaScript activates them. */
+#accessGateModal [hidden] {
+  display: none !important;
+}
